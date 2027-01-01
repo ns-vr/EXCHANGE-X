@@ -28,6 +28,46 @@ Rather than treating trading as a chart with buy and sell buttons, EXCHANGE-X le
 
 > **Project focus:** market microstructure · matching systems · quantitative research · execution analytics · performance measurement
 
+## Why I built EXCHANGE-X
+
+I built EXCHANGE-X to understand what happens beneath the charts and prices people usually associate with financial markets.
+
+I was interested in the engineering question at the centre of electronic trading: **when thousands of buy and sell intentions interact, how does an exchange decide what executes, at what price, and in what order — while keeping the market state consistent?**
+
+That question led me beyond a basic order-matching implementation. I wanted to explore how the matching process connects to liquidity, execution quality, market-making decisions and quantitative signals. I also wanted to make those mechanics observable: users should be able to change the order flow, bring their own data, run experiments and inspect the consequences rather than simply watch a pre-rendered trading dashboard.
+
+EXCHANGE-X is my attempt to bring those connected ideas into one interactive environment and learn by building, testing and measuring them.
+
+## The problem & the gap
+
+Electronic markets are often introduced through isolated concepts: an order book in one example, a matching algorithm in another, and market indicators or trading strategies somewhere else. That makes it difficult to see how the pieces influence one another.
+
+A matching engine can demonstrate price-time priority without showing how changing liquidity affects execution. A market dashboard can display prices and charts without exposing the order-level events that produced them. A strategy backtest can report P&L without making the underlying execution mechanics easy to inspect.
+
+For someone learning market microstructure or experimenting with trading-system ideas, this creates a practical gap:
+
+- **Disconnected concepts:** order matching, market simulation, market making and quantitative analysis are commonly explored separately.
+- **Limited observability:** it can be hard to trace an incoming order through priority, fills, book changes and resulting market statistics.
+- **Restricted experimentation:** fixed examples make it difficult to test different order flows, liquidity conditions and datasets in a repeatable way.
+- **Unclear performance evidence:** throughput and latency claims are not meaningful without configurable workloads and transparent measurement conditions.
+
+EXCHANGE-X is designed as an educational research prototype to explore that gap. It does not claim to replace professional exchange infrastructure or institutional trading platforms.
+
+## The solution
+
+EXCHANGE-X connects the core stages of a simplified electronic market in one workflow:
+
+1. **Model the market:** create synthetic order flow or import a custom CSV dataset.
+2. **Process orders:** submit orders to a price-time-priority matching engine and inspect executions, partial fills and cancellations.
+3. **Observe liquidity:** follow changes to the bid and ask books, spread, depth and order-flow indicators.
+4. **Experiment with strategies:** run an inventory-aware market-making strategy and examine its simulated P&L and risk.
+5. **Investigate market behaviour:** calculate microstructure features and test statistical relationships using chronological train/test splits.
+6. **Measure the system:** run configurable workloads and inspect throughput and latency distributions.
+7. **Take the results further:** review experiment history and export supported data and reports to CSV or PDF.
+
+The central idea is simple: **make the mechanics, their consequences and the experiments around them visible in one place.**
+
+
 <p align="center">
   <a href="https://exchange-x-jet.vercel.app/"><strong>↗ Launch EXCHANGE-X</strong></a>
   &nbsp; · &nbsp;
